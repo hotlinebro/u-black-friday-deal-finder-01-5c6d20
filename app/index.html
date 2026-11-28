@@ -3,13 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deal List</title>
+<title>DealSleuth — Real Black Friday Deals, Checked 28 Nov 2026</title>
+<meta name="description" content="A Black Friday deal finder with 31 real deals from Amazon, Best Buy, Walmart and Target — every price checked 28 Nov 2026, with an honest verdict on whether each one is really a deal.">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="main.js"></script>
 </head>
 <body>
-<header><a href="#/">Deal List</a></header>
-<main id="app"></main>
-<footer>Eight Black Friday deals, each with the store, the price and when it was checked.</footer>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#/">DealSleuth<span class="brand-dot">.</span></a>
+    <p class="tagline">Real Black Friday deals, checked — not just advertised.</p>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Black Friday 2026, sorted by what's actually a bargain</h1>
+    <p class="hero-sub">31 deals from Amazon, Best Buy, Walmart and Target. Every price was read on
+    28 Nov 2026 from a deals source that names its store, and every deal carries an honest
+    verdict: a new low, a strong price, a routine sale — or an inflated list price.</p>
+    <p class="hero-dates" id="checked-line"></p>
+    <ul class="stats">
+      <li><strong id="stat-deals">–</strong><span>deals checked</span></li>
+      <li><strong id="stat-avg">–</strong><span>average discount</span></li>
+      <li><strong id="stat-saved">–</strong><span>total savings if you bought one of each</span></li>
+      <li><strong id="stat-lows">–</strong><span>new lows</span></li>
+      <li><strong id="stat-stores">–</strong><span>stores</span></li>
+    </ul>
+  </section>
+
+  <section id="list-view">
+    <div class="controls" role="search">
+      <label class="control search-control">Search
+        <input id="search" type="search" placeholder="Try “airpods”, “dyson”, “TV”…" autocomplete="off">
+      </label>
+      <label class="control">Category
+        <select id="category"><option value="all">All categories</option></select>
+      </label>
+      <label class="control">Store
+        <select id="store"><option value="all">All stores</option></select>
+      </label>
+      <label class="control">Min. discount
+        <select id="discount">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="control">Sort by
+        <select id="sort">
+          <option value="best">Best deals first</option>
+          <option value="discount">Biggest % off</option>
+          <option value="saving">Biggest $ saving</option>
+          <option value="low">Lowest price</option>
+          <option value="high">Highest price</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="result-count" id="result-count"></p>
+    <div class="grid" id="deal-grid"></div>
+    <p class="empty" id="empty-note" hidden>No deals match those filters — try clearing the search or lowering the discount.</p>
+
+    <section class="compare">
+      <h2>Same product, compared across stores</h2>
+      <p>Where a product is on sale at more than one store, here is the honest head-to-head.</p>
+      <div id="compare-list"></div>
+    </section>
+  </section>
+
+  <section id="detail-view" hidden></section>
+
+  <section class="method">
+    <h2>How these deals were checked</h2>
+    <p>Each deal was found in a published Black Friday roundup that names its store —
+    The Shortcut, Popular Science, Benzinga, FINCHANNEL, Redmond Pie or Hunt4Freebies —
+    and the price on the card is the price that source reported for that store on
+    28 Nov 2026. The discount on every card is computed from its two prices, so the
+    percentage always matches. The verdict is our own call: <strong>New low</strong> means
+    the lowest price seen this season, <strong>Strong price</strong> a deep cut below the
+    usual sale, <strong>Routine sale</strong> the standard holiday cut, and
+    <strong>Inflated list</strong> a list price that looks padded — judge the sale price,
+    not the percentage. Prices can change or sell out; confirm the price on the store
+    page before you buy.</p>
+  </section>
+</main>
+
+<footer>
+  <p>DealSleuth — an independent deal finder. Not affiliated with Amazon, Best Buy, Walmart or Target.
+  Store names and product names belong to their owners; links go to the stores' own pages.</p>
+</footer>
 </body>
 </html>
